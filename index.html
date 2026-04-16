@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nicolás Tabbush — Fotógrafo Artístico</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Archivo:wght@300;400;500&family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&family=Bodoni+Moda:ital,wght@0,400;0,500;0,700;1,400&family=Jost:wght@300;400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+/* ===================== THEME BAR ===================== */
+.theme-bar{
+  position:fixed;top:0;left:0;width:100%;z-index:9999;
+  background:rgba(15,15,15,0.96);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  padding:0.7rem 2rem;display:flex;align-items:center;gap:1.2rem;
+  font-family:'Instrument Sans',sans-serif;
+}
+.theme-bar .tb-label{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:#777;white-space:nowrap}
+.theme-buttons{display:flex;gap:0.4rem;flex-wrap:wrap}
+.theme-btn{
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
+  color:#999;padding:0.4rem 0.9rem;font-family:inherit;font-size:0.65rem;
+  cursor:pointer;border-radius:3px;transition:all 0.25s;white-space:nowrap;
+}
+.theme-btn:hover{background:rgba(255,255,255,0.1);color:#eee}
+.theme-btn.active{background:#fff;color:#111;border-color:#fff;font-weight:600}
+.theme-bar .tb-hint{margin-left:auto;font-size:0.55rem;color:#444;white-space:nowrap}
+
+/* ===================== BASE ===================== */
+html{scroll-behavior:smooth}
+body{overflow-x:hidden;transition:background 0.5s,color 0.5s}
+.wrap{padding-top:48px}
+a{text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(20px);transition:opacity 0.7s,transform 0.7s}
+.rv.vis{opacity:1;transform:translateY(0)}
+
+/* ===================== GALLERY GRID (shared) ===================== */
+.gal{display:grid;gap:4px}
+.gal-item{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:3/4}
+.gal-item img{transition:transform 0.7s cubic-bezier(.16,1,.3,1)}
+.gal-item:hover img{transform:scale(1.05)}
+.gal-item .ov{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:1.2rem;opacity:0;transition:opacity 0.35s;
+}
+.gal-item:hover .ov{opacity:1}
+.ov .ov-cat{font-size:0.55rem;letter-spacing:0.28em;text-transform:uppercase}
+.ov .ov-title{font-size:1.1rem;margin-top:0.25rem}
+
+/* ==========================================
+   T1 — DARK CINEMATIC
+   ========================================== */
+body.t1{background:#0a0a0a;color:#f0ece4;font-family:'Archivo',sans-serif;font-weight:300}
+body.t1 ::selection{background:#c8b89a;color:#0a0a0a}
+
+body.t1 .site-nav{padding:1.4rem 3rem;display:flex;justify-content:space-between;align-items:center}
+body.t1 .nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:300;letter-spacing:.14em;text-transform:uppercase;color:#f0ece4}
+body.t1 .nav-links a{color:#f0ece4;font-size:.7rem;letter-spacing:.17em;text-transform:uppercase;margin-left:2.4rem;position:relative}
+body.t1 .nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:#f0ece4;transition:width .3s}
+body.t1 .nav-links a:hover::after{width:100%}
+
+body.t1 .hero{min-height:90vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 3rem 5rem;position:relative;background:linear-gradient(135deg,#1a1520,#0d0d12 30%,#1a140e 60%,#0a0a0a)}
+body.t1 .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#0a0a0a)}
+body.t1 .hero *{position:relative;z-index:1}
+body.t1 .hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3.2rem,8vw,7rem);font-weight:300;line-height:1}
+body.t1 .hero-tag{font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;color:#c8b89a;margin-top:1.4rem}
+body.t1 .slabel{font-size:.6rem;letter-spacing:.38em;text-transform:uppercase;color:#5a5a5a;margin-bottom:2.2rem}
+body.t1 .gal{grid-template-columns:repeat(3,1fr)}
+body.t1 .gal-item .ov{background:linear-gradient(0deg,rgba(10,10,10,.82),transparent 55%)}
+body.t1 .ov-cat{color:#c8b89a}
+
+body.t1 .about{padding:6rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+body.t1 .about-img{aspect-ratio:3/4;background:linear-gradient(135deg,#1a1520,#2a1f2e,#0f0c12);position:relative}
+body.t1 .about-img::after{content:'';position:absolute;inset:1rem;border:1px solid rgba(200,184,154,.1)}
+body.t1 .about h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:300;line-height:1.2;margin-bottom:1.4rem}
+body.t1 .about p{color:#5a5a5a;line-height:1.8;font-size:.86rem}
+body.t1 .about .eq{font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:#c8b89a;border-top:1px solid rgba(200,184,154,.12);padding-top:1.4rem;margin-top:2rem}
+
+body.t1 .contact{padding:6rem 3rem;text-align:center}
+body.t1 .contact h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:300}
+body.t1 .contact .csub{color:#5a5a5a;font-size:.86rem;margin-top:1rem;line-height:1.7}
+body.t1 .clinks{display:flex;justify-content:center;gap:2.8rem;margin-top:2.4rem}
+body.t1 .clinks a{color:#f0ece4;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid rgba(240,236,228,.12);padding-bottom:.3rem;transition:border-color .3s}
+body.t1 .clinks a:hover{border-color:#c8b89a}
+body.t1 .clinks .cl-label{display:none}
+
+body.t1 footer{padding:2.2rem 3rem;display:flex;justify-content:space-between;border-top:1px solid rgba(240,236,228,.04);font-size:.6rem;color:#4a4a4a;letter-spacing:.1em}
+
+/* ==========================================
+   T2 — MINIMAL WHITE
+   ========================================== */
+body.t2{background:#f5f3ef;color:#1a1a1a;font-family:'Instrument Sans',sans-serif}
+body.t2 ::selection{background:#b8432f;color:#fff}
+
+body.t2 .site-nav{padding:1.8rem 4rem;display:flex;justify-content:space-between;align-items:center}
+body.t2 .nav-logo{font-family:'DM Serif Display',serif;font-size:1.08rem;color:#1a1a1a}
+body.t2 .nav-links a{color:#1a1a1a;font-size:.76rem;font-weight:500;letter-spacing:.04em;margin-left:2.4rem;transition:color .3s}
+body.t2 .nav-links a:hover{color:#b8432f}
+
+body.t2 .hero{min-height:86vh;display:flex;flex-direction:column;justify-content:center;padding:0 4rem}
+body.t2 .hero-title{font-family:'DM Serif Display',serif;font-size:clamp(3.4rem,7vw,6.5rem);font-weight:400;line-height:1.05}
+body.t2 .hero-title em{font-style:italic;color:#b8432f}
+body.t2 .hero-tag{font-size:.92rem;color:#888;margin-top:1.6rem;max-width:400px;line-height:1.6}
+body.t2 .hero-line{width:52px;height:2px;background:#b8432f;margin-top:1.8rem}
+body.t2 .slabel{font-size:.6rem;letter-spacing:.32em;text-transform:uppercase;color:#888;font-weight:500;margin-bottom:2.2rem}
+body.t2 .gal{grid-template-columns:repeat(3,1fr);gap:1rem}
+body.t2 .gal-item .ov{background:linear-gradient(0deg,rgba(26,26,26,.75),transparent 55%)}
+body.t2 .ov-cat{color:#b8432f}
+body.t2 .ov-title{color:#fff}
+
+body.t2 .about{padding:6rem 4rem;display:grid;grid-template-columns:1fr 2fr;gap:4rem;border-top:1px solid #e0ddd6}
+body.t2 .about-img{display:none}
+body.t2 .about h2{font-family:'DM Serif Display',serif;font-size:2.2rem;font-weight:400;line-height:1.2;margin-bottom:1.4rem}
+body.t2 .about p{color:#888;line-height:1.8;font-size:.9rem;max-width:580px}
+body.t2 .about .eq{display:flex;gap:3rem;margin-top:2.2rem;padding-top:1.8rem;border-top:1px solid #e0ddd6;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#888}
+
+body.t2 .contact{padding:6rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;border-top:1px solid #e0ddd6}
+body.t2 .contact h2{font-family:'DM Serif Display',serif;font-size:clamp(2.4rem,4vw,3.6rem);font-weight:400;line-height:1.1}
+body.t2 .contact h2 em{font-style:italic;color:#b8432f}
+body.t2 .contact .csub{display:none}
+body.t2 .clinks{display:flex;flex-direction:column;justify-content:center;gap:1.6rem}
+body.t2 .clinks a{color:#1a1a1a;font-size:.92rem;transition:color .3s}
+body.t2 .clinks a:hover{color:#b8432f}
+body.t2 .clinks .cl-label{display:block;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:#888;margin-bottom:.25rem}
+
+body.t2 footer{padding:1.8rem 4rem;display:flex;justify-content:space-between;font-size:.66rem;color:#888;border-top:1px solid #e0ddd6}
+
+/* ==========================================
+   T3 — SPLIT BOLD
+   ========================================== */
+body.t3{background:#fafaf8;color:#0c0c0c;font-family:'Space Mono',monospace}
+body.t3 ::selection{background:#d4382c;color:#fff}
+
+body.t3 .site-nav{padding:1.4rem 3rem;display:flex;justify-content:space-between;align-items:center}
+body.t3 .nav-logo{font-size:.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#0c0c0c}
+body.t3 .nav-logo span{color:#d4382c}
+body.t3 .nav-links a{color:#0c0c0c;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;margin-left:1.8rem;transition:color .3s}
+body.t3 .nav-links a:hover{color:#d4382c}
+
+body.t3 .hero{min-height:90vh;display:grid;grid-template-columns:1fr 1fr}
+body.t3 .hero-left{background:#0c0c0c;display:flex;flex-direction:column;justify-content:center;padding:4rem}
+body.t3 .hero-right{background:linear-gradient(160deg,#2a1f2e,#1a1520 40%,#0f0c12)}
+body.t3 .hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,5vw,4.6rem);font-weight:400;color:#fafaf8;line-height:1.1}
+body.t3 .hero-title em{font-style:italic;color:#d4382c}
+body.t3 .hero-tag{font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:#777;margin-top:1.8rem}
+body.t3 .hero-cta{display:inline-block;margin-top:2.2rem;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:#fafaf8;border:1px solid rgba(255,255,255,.22);padding:.85rem 2rem;transition:all .3s}
+body.t3 .hero-cta:hover{background:#d4382c;border-color:#d4382c}
+body.t3 .slabel{font-size:.58rem;letter-spacing:.32em;text-transform:uppercase;color:#d4382c;font-weight:700;margin-bottom:2.2rem}
+body.t3 .gal{grid-template-columns:repeat(3,1fr);gap:0}
+body.t3 .gal-item .ov{background:linear-gradient(0deg,rgba(12,12,12,.8),transparent 55%)}
+body.t3 .ov-cat{color:#d4382c}
+body.t3 .ov-title{color:#fafaf8}
+
+body.t3 .about{display:grid;grid-template-columns:1fr 1fr;min-height:460px}
+body.t3 .about-img{background:linear-gradient(155deg,#201a28,#2e2535,#15101a)}
+body.t3 .about-txt{padding:3.5rem;display:flex;flex-direction:column;justify-content:center}
+body.t3 .about h2{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:400;margin-bottom:1.4rem}
+body.t3 .about p{color:#777;font-size:.76rem;line-height:1.7;max-width:400px}
+body.t3 .about .eq{margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid rgba(0,0,0,.06);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:#999}
+
+body.t3 .contact{background:#0c0c0c;color:#fafaf8;padding:5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+body.t3 .contact h2{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,4vw,3.6rem);font-weight:400;line-height:1.1}
+body.t3 .contact h2 em{font-style:italic;color:#d4382c}
+body.t3 .contact .csub{display:none}
+body.t3 .clinks{display:flex;flex-direction:column;justify-content:center;gap:1.8rem}
+body.t3 .clinks a{color:#fafaf8;font-size:.8rem;transition:color .3s}
+body.t3 .clinks a:hover{color:#d4382c}
+body.t3 .clinks .cl-label{display:block;font-size:.5rem;letter-spacing:.26em;text-transform:uppercase;color:#777;margin-bottom:.25rem}
+
+body.t3 footer{background:#0c0c0c;border-top:1px solid rgba(255,255,255,.04);padding:1.8rem 3rem;display:flex;justify-content:space-between;font-size:.56rem;color:#444;letter-spacing:.08em}
+
+/* ==========================================
+   T4 — IMMERSIVE
+   ========================================== */
+body.t4{background:#08080a;color:#f2efea;font-family:'Syne',sans-serif}
+body.t4 ::selection{background:#e8573a;color:#fff}
+
+body.t4 .site-nav{padding:1.4rem 3rem;display:flex;justify-content:space-between;align-items:center;mix-blend-mode:difference}
+body.t4 .nav-logo{font-weight:700;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:#f2efea}
+body.t4 .nav-links a{color:#f2efea;font-size:.66rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-left:1.8rem;transition:opacity .3s}
+body.t4 .nav-links a:hover{opacity:.55}
+
+body.t4 .hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,#2a1f2e,#1a1520 30%,#0f0c12 70%,#08080a)}
+body.t4 .hero-title{font-family:'Libre Baskerville',serif;font-size:clamp(3rem,7vw,6rem);font-weight:400;line-height:1.1}
+body.t4 .hero-tag{font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(242,239,234,.4);margin-top:1.8rem}
+body.t4 .slabel{font-size:.56rem;letter-spacing:.36em;text-transform:uppercase;color:#e8573a;font-weight:600;margin-bottom:2.2rem}
+body.t4 .gal{grid-template-columns:repeat(3,1fr);gap:2px}
+body.t4 .gal-item .ov{background:linear-gradient(0deg,rgba(8,8,10,.82),transparent 55%)}
+body.t4 .ov-cat{color:#e8573a}
+
+body.t4 .about{padding:6rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;background:#111114}
+body.t4 .about-img{aspect-ratio:3/4;background:linear-gradient(155deg,#201a28,#2e2535,#15101a)}
+body.t4 .about h2{font-family:'Libre Baskerville',serif;font-size:2.4rem;font-weight:400;line-height:1.2;margin-bottom:1.4rem}
+body.t4 .about p{color:rgba(242,239,234,.45);line-height:1.8;font-size:.86rem}
+body.t4 .about .eq{margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.04);font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:#444}
+
+body.t4 .contact{padding:6rem 3rem;text-align:center}
+body.t4 .contact h2{font-family:'Libre Baskerville',serif;font-size:clamp(2.4rem,5vw,4.4rem);font-weight:400;line-height:1.15}
+body.t4 .contact h2 em{font-style:italic;color:#e8573a}
+body.t4 .contact .csub{font-size:.82rem;color:#444;margin-top:1rem}
+body.t4 .clinks{display:flex;justify-content:center;gap:2.8rem;margin-top:2.2rem}
+body.t4 .clinks a{color:#f2efea;font-size:.62rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding-bottom:.3rem;border-bottom:1px solid rgba(255,255,255,.1);transition:border-color .3s}
+body.t4 .clinks a:hover{border-color:#e8573a}
+body.t4 .clinks .cl-label{display:none}
+
+body.t4 footer{padding:1.8rem 3rem;display:flex;justify-content:space-between;font-size:.56rem;color:rgba(255,255,255,.15);letter-spacing:.1em;border-top:1px solid rgba(255,255,255,.03)}
+
+/* ==========================================
+   T5 — DARK GOLD
+   ========================================== */
+body.t5{background:#0e0d0b;color:#e8e0d0;font-family:'Jost',sans-serif;font-weight:300}
+body.t5 ::selection{background:#c9a84c;color:#0e0d0b}
+
+body.t5 .site-nav{padding:1.8rem 4rem;display:flex;justify-content:space-between;align-items:center}
+body.t5 .nav-logo{font-family:'Bodoni Moda',serif;font-size:1.12rem;font-weight:500;letter-spacing:.06em;color:#e8e0d0}
+body.t5 .nav-logo span{color:#c9a84c}
+body.t5 .nav-links a{color:#e8e0d0;font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;margin-left:2.4rem;position:relative;transition:color .3s}
+body.t5 .nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:#c9a84c;transition:width .3s}
+body.t5 .nav-links a:hover{color:#c9a84c}
+body.t5 .nav-links a:hover::after{width:100%}
+
+body.t5 .hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative}
+body.t5 .hero::before{content:'';position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.04),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%)}
+body.t5 .hero-pre{font-size:.6rem;letter-spacing:.5em;text-transform:uppercase;color:#c9a84c;margin-bottom:1.6rem}
+body.t5 .hero-title{font-family:'Bodoni Moda',serif;font-size:clamp(3rem,7vw,6.5rem);font-weight:400;line-height:1.05}
+body.t5 .hero-title em{font-style:italic;background:linear-gradient(135deg,#c9a84c,#dfc676);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+body.t5 .hero-tag{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:#5a554d;margin-top:1.8rem}
+body.t5 .gold-line{width:52px;height:1px;background:linear-gradient(90deg,transparent,#c9a84c,transparent);margin:2.2rem auto 0}
+body.t5 .slabel{font-size:.56rem;letter-spacing:.42em;text-transform:uppercase;color:#c9a84c;margin-bottom:2.2rem;text-align:center}
+body.t5 .gal{grid-template-columns:repeat(3,1fr);gap:.7rem}
+body.t5 .gal-item{border:1px solid rgba(201,168,76,.05);transition:border-color .35s}
+body.t5 .gal-item:hover{border-color:rgba(201,168,76,.18)}
+body.t5 .gal-item .ov{background:linear-gradient(0deg,rgba(14,13,11,.84),transparent 55%)}
+body.t5 .ov-cat{color:#c9a84c}
+
+body.t5 .about{padding:6rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+body.t5 .about-img{aspect-ratio:3/4;background:linear-gradient(155deg,#1e1812,#2a2018,#15100a);position:relative}
+body.t5 .about-img::before{content:'';position:absolute;top:-7px;left:-7px;right:-7px;bottom:-7px;border:1px solid rgba(201,168,76,.06)}
+body.t5 .about h2{font-family:'Bodoni Moda',serif;font-size:2.4rem;font-weight:400;line-height:1.2;margin-bottom:1.4rem}
+body.t5 .about p{color:#7a7468;line-height:1.85;font-size:.86rem}
+body.t5 .about .eq{margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(201,168,76,.06);display:flex;gap:.8rem;flex-wrap:wrap}
+body.t5 .about .eq span{font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:#5a554d;padding:.3rem .6rem;border:1px solid rgba(201,168,76,.08)}
+
+body.t5 .contact{padding:6rem 4rem;text-align:center}
+body.t5 .contact h2{font-family:'Bodoni Moda',serif;font-size:clamp(2.4rem,5vw,4.4rem);font-weight:400;line-height:1.15}
+body.t5 .contact h2 em{font-style:italic;background:linear-gradient(135deg,#c9a84c,#dfc676);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+body.t5 .contact .csub{font-size:.8rem;color:#5a554d;margin-top:1rem;line-height:1.7}
+body.t5 .clinks{display:flex;justify-content:center;gap:3.2rem;margin-top:2.2rem}
+body.t5 .clinks a{color:#e8e0d0;font-family:'Bodoni Moda',serif;font-size:.92rem;transition:color .3s}
+body.t5 .clinks a:hover{color:#c9a84c}
+body.t5 .clinks .cl-label{display:block;font-family:'Jost',sans-serif;font-size:.5rem;letter-spacing:.28em;text-transform:uppercase;color:#5a554d;margin-bottom:.35rem}
+
+body.t5 footer{padding:2.2rem 4rem;display:flex;justify-content:space-between;border-top:1px solid rgba(201,168,76,.04);font-size:.58rem;color:#5a554d;letter-spacing:.1em}
+
+/* grain (dark themes) */
+body.t1::after,body.t4::after,body.t5::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:998;opacity:.02;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:128px;
+}
+
+/* ===================== PORTFOLIO SECTION ===================== */
+.port{padding:6rem 3rem}
+body.t2 .port,body.t5 .port{padding:6rem 4rem}
+
+/* ===================== RESPONSIVE ===================== */
+@media(max-width:900px){
+  .theme-bar{flex-wrap:wrap;padding:.5rem .8rem;gap:.4rem}
+  .theme-btn{padding:.32rem .55rem;font-size:.58rem}
+  .tb-hint{display:none}
+  .gal{grid-template-columns:repeat(2,1fr)!important}
+  .nav-links a{margin-left:1rem!important;font-size:.58rem!important}
+  .hero{min-height:70vh!important}
+  body.t3 .hero{grid-template-columns:1fr}
+  body.t3 .hero-left{padding:5rem 1.5rem 3rem}
+  body.t3 .hero-right{min-height:30vh}
+  .port{padding:3rem 1rem!important}
+  .about{grid-template-columns:1fr!important;padding:3rem 1.5rem!important;gap:2rem!important}
+  .contact{grid-template-columns:1fr!important;padding:3rem 1.5rem!important}
+  .clinks{flex-direction:column;gap:1rem!important}
+  footer{flex-direction:column;gap:.4rem;text-align:center;padding:1.4rem!important}
+}
+@media(max-width:550px){
+  .gal{grid-template-columns:1fr!important}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body class="t1">
+
+<div class="theme-bar">
+  <span class="tb-label">Estilo:</span>
+  <div class="theme-buttons">
+    <button class="theme-btn active" data-t="1">Dark Cinematic</button>
+    <button class="theme-btn" data-t="2">Minimal White</button>
+    <button class="theme-btn" data-t="3">Split Bold</button>
+    <button class="theme-btn" data-t="4">Immersive</button>
+    <button class="theme-btn" data-t="5">Dark & Gold</button>
+  </div>
+  <span class="tb-hint">Click para cambiar el diseño</span>
+</div>
+
+<div class="wrap">
+  <nav class="site-nav">
+    <div class="nav-logo"><span>Nicolás </span>Tabbush</div>
+    <div class="nav-links">
+      <a href="#inicio">Inicio</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#sobre-mi">Sobre Mí</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </nav>
+
+  <section class="hero" id="inicio">
+    <div class="hero-left">
+      <div class="hero-pre">Estudio Fotográfico</div>
+      <h1 class="hero-title">Nicolás<br><em>Tabbush</em></h1>
+      <p class="hero-tag">Fotógrafo Artístico de Retratos — Buenos Aires</p>
+      <div class="hero-line"></div>
+      <div class="gold-line"></div>
+      <a href="#portfolio" class="hero-cta">Ver Portfolio</a>
+    </div>
+    <div class="hero-right"></div>
+  </section>
+
+  <section class="port" id="portfolio">
+    <div class="slabel rv">Portfolio Seleccionado</div>
+    <div class="gal">
+      <a href="https://www.instagram.com/nicotabbush.ph/p/DVCo0_gEcd3/" target="_blank" class="gal-item rv">
+        <img src="img/photo_2.jpg" alt="Sesión Beauty — Nicolás Tabbush" loading="lazy">
+        <div class="ov"><span class="ov-cat">Beauty</span><span class="ov-title">Sesión Beauty</span></div>
+      </a>
+      <a href="https://www.instagram.com/nicotabbush.ph/p/DXFyOjlkR_k/" target="_blank" class="gal-item rv">
+        <img src="img/photo_4.jpg" alt="Fábrica Abandonada — Nicolás Tabbush" loading="lazy">
+        <div class="ov"><span class="ov-cat">Fashion</span><span class="ov-title">Fábrica</span></div>
+      </a>
+      <a href="https://www.instagram.com/nicotabbush.ph/p/DV7Jd1GERKV/" target="_blank" class="gal-item rv">
+        <img src="img/photo_8.jpg" alt="Ethereal — Nicolás Tabbush" loading="lazy">
+        <div class="ov"><span class="ov-cat">Gala Lírica</span><span class="ov-title">Ethereal</span></div>
+      </a>
+      <a href="https://www.instagram.com/nicotabbush.ph/p/DW-IFonDHnN/" target="_blank" class="gal-item rv">
+        <img src="img/photo_6.jpg" alt="Musas Íntimas — Nicolás Tabbush" loading="lazy">
+        <div class="ov"><span class="ov-cat">Artistic</span><span class="ov-title">Musas Íntimas</span></div>
+      </a>
+      <a href="https://www.instagram.com/nicotabbush.ph/p/DWpkqWvjEk4/" target="_blank" class="gal-item rv">
+        <img src="img/photo_7.jpg" alt="Belén Rivarola — Nicolás Tabbush" loading="lazy">
+        <div class="ov"><span class="ov-cat">Gala Lírica</span><span class="ov-title">Belén Rivarola</span></div>
+      </a>
+      <a href="https://www.instagram.com/nicotabbush.ph/p/DXCbKuPEa7K/" target="_blank" class="gal-item rv">
+        <img src="img/photo_5.jpg" alt="Ruinas — Nicolás Tabbush" loading="lazy">
+        <div class="ov"><span class="ov-cat">Fashion</span><span class="ov-title">Ruinas</span></div>
+      </a>
+      <a href="https://www.instagram.com/cynthiaroon/p/DWt5x7KjqDI/" target="_blank" class="gal-item rv">
+        <img src="img/photo_9.jpg" alt="Final Scene — Nicolás Tabbush" loading="lazy">
+        <div class="ov"><span class="ov-cat">Fashion</span><span class="ov-title">Final Scene</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="about" id="sobre-mi">
+    <div class="about-img rv"></div>
+    <div class="about-txt">
+      <div class="slabel rv">Sobre el Artista</div>
+      <h2 class="rv">Creamos juntos<br>tus imágenes</h2>
+      <p class="rv">Soy Nicolás Tabbush, fotógrafo artístico especializado en retratos con sede en Buenos Aires. Mi trabajo explora la intersección entre la luz dramática, la emoción cruda y la belleza del cuerpo humano. Cada sesión es una colaboración — una búsqueda conjunta de esa imagen que revela algo nuevo.</p>
+      <p class="rv" style="margin-top:1rem">Trabajo en estudio propio y en locaciones que aportan carácter: fábricas abandonadas, teatros líricos, espacios con historia.</p>
+      <div class="eq rv">
+        <span>Nikon D850</span>
+        <span>Sigma Art 50mm</span>
+        <span>Sigma Art 85mm</span>
+        <span>Megafoto</span>
+        <span>Phottix</span>
+        <span>Visico</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div>
+      <h2 class="rv">Trabajemos<br><em>juntos</em></h2>
+      <p class="csub rv">Disponible para sesiones de retrato artístico, beauty, moda y proyectos editoriales en Buenos Aires.</p>
+    </div>
+    <div class="clinks rv">
+      <a href="https://www.instagram.com/nicotabbush.ph/" target="_blank">
+        <span class="cl-label">Instagram</span>@nicotabbush.ph
+      </a>
+      <a href="mailto:contacto@nicotabbush.com">
+        <span class="cl-label">Email</span>contacto@nicotabbush.com
+      </a>
+      <a href="https://www.threads.com/@nicotabbush.ph" target="_blank">
+        <span class="cl-label">Ubicación</span>Buenos Aires, Argentina
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Nicolás Tabbush Fotografía</span>
+    <span>Buenos Aires, Argentina</span>
+  </footer>
+</div>
+
+<script>
+document.querySelectorAll('.theme-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.body.className='t'+b.dataset.t;
+    document.querySelectorAll('.theme-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+const obs=new IntersectionObserver(e=>{
+  e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');obs.unobserve(x.target)}});
+},{threshold:0.08});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
